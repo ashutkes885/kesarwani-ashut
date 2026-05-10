@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" type="image/svg+xml" href="icon.svg">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>156 Popular AI Websites Directory</title>
+    <style>
+        :root {
+            --primary-blue: #0056b3;
+            --primary-purple: #5a32a3;
+            --background: #f4f7f6;
+            --text: #2c3e50;
+            --card-bg: #ffffff;
+            --card-border: #e1e8ed;
+            --sidebar-width: 280px;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--background);
+            color: var(--text);
+            margin: 0;
+            display: flex;
+            min-height: 100vh;
+            transition: direction 0.3s ease;
+        }
+
+        /* Sidebar and Filter Styling */
+        #sidebar {
+            width: var(--sidebar-width);
+            background-color: #fff;
+            padding: 30px;
+            box-shadow: 2px 0 15px rgba(0,0,0,0.04);
+            flex-shrink: 0;
+            border-right: 1px solid var(--card-border);
+        }
+
+        html[dir="rtl"] #sidebar {
+            border-right: none;
+            border-left: 1px solid var(--card-border);
+            box-shadow: -2px 0 15px rgba(0,0,0,0.04);
+        }
+
+        #sidebar h2 {
+            margin-top: 0;
+            font-size: 1.25rem;
+            color: var(--primary-purple);
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        #sidebar ul {
+            list-style: none;
+            padding: 0;
+            margin-top: 20px;
+        }
+
+        #sidebar li {
+            padding: 12px 15px;
+            margin-bottom: 5px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-weight: 500;
+        }
+
+        #sidebar li:hover {
+            background-color: #f8f9fa;
+            color: var(--primary-blue);
+        }
+
+        #sidebar li.active {
+            background-color: #eef2ff;
+            color: var(--primary-blue);
+            font-weight: bold;
+            border-left: 4px solid var(--primary-blue);
+        }
+
+        html[dir="rtl"] #sidebar li.active {
+            border-left: none;
+            border-right: 4px solid var(--primary-blue);
+        }
+
+        /* Main Content Styling */
+        #main-content {
+            flex-grow: 1;
+            padding: 30px 40px;
+            overflow-y: auto;
+        }
+
+        #header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            gap: 20px;
+            background: #fff;
+            padding: 20px 30px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+        }
+
+        #header-left {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        #header h1 {
+            margin: 0;
+            font-size: 1.8rem;
+            color: #1a202c;
+        }
+
+        #language-selector {
+            padding: 10px 15px;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            font-size: 0.95rem;
+            background-color: #f8fafc;
+            cursor: pointer;
+            font-weight: 500;
+            outline: none;
+        }
+
+        #language-selector:focus {
+            border-color: var(--primary-blue);
+        }
+
+        #search-bar {
+            width: 320px;
+            padding: 12px 20px;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            font-size: 1rem;
+            transition: border-color 0.3s, box-shadow 0.3s;
+            background-color: #f8fafc;
+        }
+
+        #search-bar:focus {
+            border-color: var(--primary-blue);
+            background-color: #fff;
+            box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+            outline: none;
+        }
+
+        /* Grid Styling */
+        #grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        /* AI Tool Card Styling */
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: flex;
+            align-items: flex-start;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 20px rgba(0,0,0,0.08);
+            border-color: #cbd5e1;
+        }
+
+        .card-image-placeholder {
+            width: 55px;
+            height: 55px;
+            border-radius: 14px;
+            background-color: #eee;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            font-weight: bold;
+            margin-right: 20px;
+            flex-shrink: 0;
+            text-transform: uppercase;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        html[dir="rtl"] .card-image-placeholder {
+            margin-right: 0;
+            margin-left: 20px;
+        }
+
+        .card-details {
+            flex-grow: 1;
+        }
+
+        .card-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin: 0 0 6px;
+            color: #1a202c;
+        }
+
+        .card-category {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #475569;
+            margin-bottom: 12px;
+            background-color: #f1f5f9;
+            padding: 4px 10px;
+            border-radius: 20px;
+            display: inline-block;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .card-description {
+            font-size: 0.9rem;
+            color: #64748b;
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        /* Count display */
+        #tool-count {
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+            color: #64748b;
+            font-weight: 500;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            #sidebar {
+                display: none;
+            }
+            body {
+                flex-direction: column;
+            }
+            #search-bar {
+                width: 100%;
+            }
+            #header {
+                flex-direction: column;
+                align-items: stretch;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar for Categories -->
+    <div id="sidebar">
+        <h2 data-i18n="categoriesTitle">Categories</h2>
+        <ul id="category-list">
+            <li class="active" data-category="all" data-i18n="catAll">All AI Tools</li>
+            <li data-category="Image Generation" data-i18n="catImage">Image Generation</li>
+            <li data-category="LLM / Chatbot" data-i18n="catLLM">LLM / Chatbot</li>
+            <li data-category="Video Creation" data-i18n="catVideo">Video Creation</li>
+            <li data-category="Developer Tools" data-i18n="catDev">Developer Tools</li>
+            <li data-category="Marketing & Writing" data-i18n="catMarketing">Marketing & Writing</li>
+            <li data-category="Audio & Voice" data-i18n="catAudio">Audio & Voice</li>
+            <li data-category="Productivity" data-i18n="catProductivity">Productivity</li>
+            <li data-category="Data Science & Analytics" data-i18n="catData">Data Science & Analytics</li>
+        </ul>
+    </div>
+
+    <!-- Main Content Area -->
+    <div id="main-content">
+        <div id="header">
+            <div id="header-left">
+                <h1 data-i18n="appTitle">AI Directory</h1>
+                <select id="language-selector">
+                    <option value="en">English</option>
+                    <option value="hi">हिंदी (Hindi)</option>
+                    <option value="mr">मराठी (Marathi)</option>
+                    <option value="bn">বাংলা (Bengali)</option>
+                    <option value="pa">ਪੰਜਾਬੀ (Punjabi)</option>
+                    <option value="gu">ગુજરાતી (Gujarati)</option>
+                    <option value="or">ଓଡ଼ିଆ (Odia)</option>
+                    <option value="te">తెలుగు (Telugu)</option>
+                    <option value="ta">தமிழ் (Tamil)</option>
+                    <option value="kn">ಕನ್ನಡ (Kannada)</option>
+                    <option value="ml">മലയാളം (Malayalam)</option>
+                    <option value="as">অসমীয়া (Assamese)</option>
+                    <option value="ur">اردو (Urdu)</option>
+                </select>
+            </div>
+            <input type="text" id="search-bar" data-i18n-placeholder="searchPlaceholder" placeholder="Search AI tools...">
+        </div>
+
+        <div id="tool-count"><span id="count-number">156</span> <span data-i18n="toolsShowing">tools showing</span></div>
+
+        <div id="grid">
+            <!-- Cards will be dynamically inserted here -->
+        </div>
+    </div>
+
+    <script>
+        // --- Translations Dictionary (13 Languages) ---
+        const translations = {
+            en: {
+                appTitle: "AI Directory", categoriesTitle: "Categories", searchPlaceholder: "Search AI tools...",
+                noResults: "No AI tools found matching your criteria.", toolsShowing: "tools showing",
+                catAll: "All AI Tools", catImage: "Image Generation", catLLM: "LLM / Chatbot", catVideo: "Video Creation",
+                catDev: "Developer Tools", catMarketing: "Marketing & Writing", catAudio: "Audio & Voice", 
+                catProductivity: "Productivity", catData: "Data Science & Analytics"
+            },
+            hi: {
+                appTitle: "AI निर्देशिका", categoriesTitle: "श्रेणियाँ", searchPlaceholder: "AI टूल खोजें...",
+                noResults: "आपके खोज के अनुसार कोई AI टूल नहीं मिला।", toolsShowing: "टूल दिख रहे हैं",
+                catAll: "सभी AI टूल", catImage: "छवि निर्माण", catLLM: "LLM / चैटबॉट", catVideo: "वीडियो निर्माण",
+                catDev: "डेवलपर टूल", catMarketing: "मार्केटिंग और लेखन", catAudio: "ऑडियो और आवाज़", 
+                catProductivity: "उत्पादकता", catData: "डेटा विज्ञान"
+            },
+            mr: {
+                appTitle: "AI निर्देशिका", categoriesTitle: "श्रेण्या", searchPlaceholder: "AI टूल्स शोधा...",
+                noResults: "तुमच्या शोधानुसार कोणतेही AI टूल आढळले नाही.", toolsShowing: "टूल्स दाखवत आहे",
+                catAll: "सर्व AI टूल्स", catImage: "इमेज निर्मिती", catLLM: "LLM / चॅटबॉट", catVideo: "व्हिडिओ निर्मिती",
+                catDev: "डेव्हलपर टूल्स", catMarketing: "मार्केटिंग आणि लेखन", catAudio: "ऑडिओ आणि आवाज", 
+                catProductivity: "उत्पादकता", catData: "डेटा सायन्स"
+            },
+            bn: {
+                appTitle: "AI ডিরেক্টরি", categoriesTitle: "বিভাগসমূহ", searchPlaceholder: "AI টুলস খুঁজুন...",
+                noResults: "আপনার অনুসন্ধানের সাথে মিলে যায় এমন কোনো AI টুল পাওয়া যায়নি।", toolsShowing: "টুল দেখানো হচ্ছে",
+                catAll: "সব AI টুলস", catImage: "ইমেজ তৈরি", catLLM: "LLM / চ্যাটবট", catVideo: "ভিডিও তৈরি",
+                catDev: "ডেভেলপার টুলস", catMarketing: "মার্কেটিং এবং লেখা", catAudio: "অডিও এবং ভয়েস", 
+                catProductivity: "উত্পাদনশীলতা", catData: "ডেটা সায়েন্স"
+            },
+            pa: {
+                appTitle: "AI ਡਾਇਰੈਕਟਰੀ", categoriesTitle: "ਸ਼੍ਰੇਣੀਆਂ", searchPlaceholder: "AI ਟੂਲ ਖੋਜੋ...",
+                noResults: "ਤੁਹਾਡੀ ਖੋਜ ਨਾਲ ਮੇਲ ਖਾਂਦਾ ਕੋਈ AI ਟੂਲ ਨਹੀਂ ਮਿਲਿਆ।", toolsShowing: "ਟੂਲ ਦਿਖਾ ਰਿਹਾ ਹੈ",
+                catAll: "ਸਾਰੇ AI ਟੂਲ", catImage: "ਚਿੱਤਰ ਨਿਰਮਾਣ", catLLM: "LLM / ਚੈਟਬੋਟ", catVideo: "ਵੀਡੀਓ ਨਿਰਮਾਣ",
+                catDev: "ਡਿਵੈਲਪਰ ਟੂਲ", catMarketing: "ਮਾਰਕੀਟਿੰਗ ਅਤੇ ਲਿਖਤ", catAudio: "ਆਡੀਓ ਅਤੇ ਆਵਾਜ਼", 
+                catProductivity: "ਉਤਪਾਦਕਤਾ", catData: "ਡਾਟਾ ਸਾਇੰਸ"
+            },
+            gu: {
+                appTitle: "AI ડિરેક્ટરી", categoriesTitle: "શ્રેણીઓ", searchPlaceholder: "AI ટૂલ્સ શોધો...",
+                noResults: "તમારી શોધ સાથે મેળ ખાતું કોઈ AI ટૂલ મળ્યું નથી.", toolsShowing: "ટૂલ્સ દેખાઈ રહ્યા છે",
+                catAll: "બધા AI ટૂલ્સ", catImage: "ઇમેજ જનરેશન", catLLM: "LLM / ચેટબોટ", catVideo: "વિડિઓ બનાવટ",
+                catDev: "ડેવલપર ટૂલ્સ", catMarketing: "માર્કેટિંગ અને લેખન", catAudio: "ઑડિયો અને વૉઇસ", 
+                catProductivity: "ઉત્પાદકતા", catData: "ડેટા સાયન્સ"
+            },
+            or: {
+                appTitle: "AI ଡିରେକ୍ଟୋରୀ", categoriesTitle: "ବିଭାଗଗୁଡିକ", searchPlaceholder: "AI ଉପକରଣଗୁଡିକ ଖୋଜନ୍ତୁ...",
+                noResults: "ଆପଣଙ୍କ ସନ୍ଧାନ ସହିତ ମେଳ ଖାଉଥିବା କୌଣସି AI ଉପକରଣ ମିଳିଲା ନାହିଁ।", toolsShowing: "ଉପକରଣଗୁଡିକ ଦେଖାଉଛି",
+                catAll: "ସମସ୍ତ AI ଉପକରଣ", catImage: "ଚିତ୍ର ସୃଷ୍ଟି", catLLM: "LLM / ଚାଟବଟ୍", catVideo: "ଭିଡିଓ ସୃଷ୍ଟି",
+                catDev: "ଡେଭଲପର୍ ଉପକରଣଗୁଡିକ", catMarketing: "ମାର୍କେଟିଂ ଏବଂ ଲେଖା", catAudio: "ଅଡିଓ ଏବଂ ଭଏସ୍", 
+                catProductivity: "ଉତ୍ପାଦକତା", catData: "ଡାଟା ସାଇନ୍ସ"
+            },
+            te: {
+                appTitle: "AI డైరెక్టరీ", categoriesTitle: "వర్గాలు", searchPlaceholder: "AI సాధనాలను శోధించండి...",
+                noResults: "మీ శోధనకు సరిపోలే AI సాధనాలు కనుగొనబడలేదు.", toolsShowing: "సాధనాలు చూపబడుతున్నాయి",
+                catAll: "అన్ని AI సాధనాలు", catImage: "చిత్ర సృష్టి", catLLM: "LLM / చాట్‌బాట్", catVideo: "వీడియో సృష్టి",
+                catDev: "డెవలపర్ సాధనాలు", catMarketing: "మార్కెటింగ్ మరియు రచన", catAudio: "ఆడియో మరియు వాయిస్", 
+                catProductivity: "ఉత్పాదకత", catData: "డేటా సైన్స్"
+            },
+            ta: {
+                appTitle: "AI கோப்பகம்", categoriesTitle: "வகைகள்", searchPlaceholder: "AI கருவிகளைத் தேடு...",
+                noResults: "உங்கள் தேடலுக்குப் பொருந்தக்கூடிய AI கருவிகள் எதுவும் இல்லை.", toolsShowing: "கருவிகள் காட்டப்படுகின்றன",
+                catAll: "அனைத்து AI கருவிகளும்", catImage: "பட உருவாக்கம்", catLLM: "LLM / சாட்போட்", catVideo: "வீடியோ உருவாக்கம்",
+                catDev: "டெவலப்பர் கருவிகள்", catMarketing: "சந்தைப்படுத்தல் மற்றும் எழுத்து", catAudio: "ஆடியோ மற்றும் குரல்", 
+                catProductivity: "உற்பத்தித்திறன்", catData: "தரவு அறிவியல்"
+            },
+            kn: {
+                appTitle: "AI ಡೈರೆಕ್ಟರಿ", categoriesTitle: "ವರ್ಗಗಳು", searchPlaceholder: "AI ಪರಿಕರಗಳನ್ನು ಹುಡುಕಿ...",
+                noResults: "ನಿಮ್ಮ ಹುಡುಕಾಟಕ್ಕೆ ಹೊಂದುವ ಯಾವುದೇ AI ಪರಿಕರಗಳು ಕಂಡುಬಂದಿಲ್ಲ.", toolsShowing: "ಪರಿಕರಗಳನ್ನು ತೋರಿಸಲಾಗುತ್ತಿದೆ",
+                catAll: "ಎಲ್ಲಾ AI ಪರಿಕರಗಳು", catImage: "ಚಿತ್ರ ರಚನೆ", catLLM: "LLM / ಚಾಟ್‌ಬಾಟ್", catVideo: "ವೀಡಿಯೊ ರಚನೆ",
+                catDev: "ಡೆವಲಪರ್ ಪರಿಕರಗಳು", catMarketing: "ಮಾರ್ಕೆಟಿಂಗ್ ಮತ್ತು ಬರವಣಿಗೆ", catAudio: "ಆಡಿಯೋ ಮತ್ತು ಧ್ವನಿ", 
+                catProductivity: "ಉತ್ಪಾದಕತೆ", catData: "ಡೇಟಾ ಸೈನ್ಸ್"
+            },
+            ml: {
+                appTitle: "AI ഡയറക്ടറി", categoriesTitle: "വിഭാഗങ്ങൾ", searchPlaceholder: "AI ടൂളുകൾ തിരയുക...",
+                noResults: "നിങ്ങളുടെ തിരയലിന് അനുയോജ്യമായ AI ടൂളുകൾ കണ്ടെത്തിയില്ല.", toolsShowing: "ടൂളുകൾ കാണിക്കുന്നു",
+                catAll: "എല്ലാ AI ടൂളുകളും", catImage: "ഇമേജ് സൃഷ്ടിക്കൽ", catLLM: "LLM / ചാറ്റ്ബോട്ട്", catVideo: "വീഡിയോ സൃഷ്ടിക്കൽ",
+                catDev: "ഡെവലപ്പർ ടൂളുകൾ", catMarketing: "മാർക്കറ്റിംഗ് & എഴുത്ത്", catAudio: "ഓഡിയോയും ശബ്ദവും", 
+                catProductivity: "ഉൽപ്പാദനക്ഷമത", catData: "ഡാറ്റ സയൻസ്"
+            },
+            as: {
+                appTitle: "AI ডিৰেক্টৰী", categoriesTitle: "বিভাগসমূহ", searchPlaceholder: "AI সঁজুলি বিচাৰক...",
+                noResults: "আপোনাৰ সন্ধানৰ সৈতে মিলা কোনো AI সঁজুলি পোৱা নগ'ল।", toolsShowing: "সঁজুলি দেখুওৱা হৈছে",
+                catAll: "সকলো AI সঁজুলি", catImage: "চিত্ৰ নিৰ্মাণ", catLLM: "LLM / চেটবট", catVideo: "ভিডিঅ' নিৰ্মাণ",
+                catDev: "ডেভেলপাৰ সঁজুলি", catMarketing: "মাৰ্কেটিং আৰু লেখা", catAudio: "অডিঅ' আৰু ভইচ", 
+                catProductivity: "উৎপাদনশীলতা", catData: "ডাটা চায়েন্স"
+            },
+            ur: {
+                appTitle: "AI ڈائرکٹری", categoriesTitle: "اقسام", searchPlaceholder: "AI ٹولز تلاش کریں...",
+                noResults: "آپ کی تلاش سے مماثل کوئی AI ٹول نہیں ملا۔", toolsShowing: "ٹولز دکھائے جا رہے ہیں",
+                catAll: "تمام AI ٹولز", catImage: "تصویر سازی", catLLM: "LLM / چیٹ بوٹ", catVideo: "ویڈیو سازی",
+                catDev: "ڈویلپر ٹولز", catMarketing: "مارکیٹنگ اور تحریر", catAudio: "آڈیو اور آواز", 
+                catProductivity: "پیداواری صلاحیت", catData: "ڈیٹا سائنس"
+            }
+        };
+
+        let currentLang = 'en';
+
+        // --- Data Generation (Exactly 156 Real Items) ---
+        const rawAiToolsData = [
+            // LLM / Chatbot
+            { name: "ChatGPT", category: "LLM / Chatbot", description: "OpenAI's flagship conversational AI and reasoning model.", url: "https://chatgpt.com" },
+            { name: "Gemini", category: "LLM / Chatbot", description: "Google's powerful multimodal AI model deeply integrated into Workspace.", url: "https://gemini.google.com" },
+            { name: "Claude", category: "LLM / Chatbot", description: "Advanced reasoning and contextual analysis tool by Anthropic.", url: "https://claude.ai" },
+            { name: "Microsoft Copilot", category: "LLM / Chatbot", description: "AI assistant built into Windows and Microsoft 365.", url: "https://copilot.microsoft.com" },
+            { name: "Grok", category: "LLM / Chatbot", description: "xAI's chatbot with real-time knowledge of the world via X.", url: "https://grok.x.ai" },
+            { name: "DeepSeek", category: "LLM / Chatbot", description: "Highly capable and cost-effective AI known for deep reasoning.", url: "https://chat.deepseek.com" },
+            { name: "Meta AI", category: "LLM / Chatbot", description: "Smart assistant available across WhatsApp, Instagram, and Facebook.", url: "https://meta.ai" },
+            { name: "Pi", category: "LLM / Chatbot", description: "Inflection's empathetic, supportive, and conversational AI.", url: "https://pi.ai" },
+            { name: "Character.AI", category: "LLM / Chatbot", description: "Platform to create and chat with personalized, character-driven AI.", url: "https://character.ai" },
+            { name: "Poe", category: "LLM / Chatbot", description: "Quora's platform offering access to multiple top-tier AI models.", url: "https://poe.com" },
+            { name: "HuggingChat", category: "LLM / Chatbot", description: "The open-source AI chat alternative developed by Hugging Face.", url: "https://huggingface.co/chat" },
+            { name: "Le Chat", category: "LLM / Chatbot", description: "Mistral AI's fast and highly capable conversational assistant.", url: "https://chat.mistral.ai" },
+            { name: "You.com", category: "LLM / Chatbot", description: "A private, AI-powered search engine and productivity chatbot.", url: "https://you.com" },
+            { name: "Chatsonic", category: "LLM / Chatbot", description: "Real-time conversational AI designed to bypass generic responses.", url: "https://writesonic.com/chat" },
+            { name: "Ora.ai", category: "LLM / Chatbot", description: "Platform to build, customize, and integrate personalized AI chatbots.", url: "https://ora.ai" },
+
+            // Image Generation
+            { name: "Midjourney", category: "Image Generation", description: "The gold standard for generating highly stylized, artistic imagery.", url: "https://midjourney.com" },
+            { name: "DALL-E 3", category: "Image Generation", description: "Highly precise text-to-image generation model created by OpenAI.", url: "https://openai.com/dall-e-3" },
+            { name: "Adobe Firefly", category: "Image Generation", description: "Commercially safe generative AI deeply integrated into Adobe's suite.", url: "https://firefly.adobe.com" },
+            { name: "Stable Diffusion", category: "Image Generation", description: "The leading open-weight image generation models by Stability AI.", url: "https://stability.ai" },
+            { name: "Leonardo.ai", category: "Image Generation", description: "Creative suite for generating game assets, concept art, and designs.", url: "https://leonardo.ai" },
+            { name: "Flux", category: "Image Generation", description: "State-of-the-art open image generation model with incredible text rendering.", url: "https://blackforestlabs.ai" },
+            { name: "Lensa", category: "Image Generation", description: "An AI-powered photo editing app popular for creating magic avatars.", url: "https://prisma-ai.com/lensa" },
+            { name: "Canva Magic Studio", category: "Image Generation", description: "A suite of intuitive AI design tools built directly into Canva.", url: "https://canva.com" },
+            { name: "Imagen", category: "Image Generation", description: "Google's advanced text-to-image model providing photorealistic results.", url: "https://deepmind.google/technologies/imagen/" },
+            { name: "Artbreeder", category: "Image Generation", description: "Collaborative AI tool for blending images and creating character portraits.", url: "https://artbreeder.com" },
+            { name: "Craiyon", category: "Image Generation", description: "A free, accessible online AI image generator from text prompts.", url: "https://craiyon.com" },
+            { name: "NightCafe", category: "Image Generation", description: "AI art generator platform featuring daily community challenges.", url: "https://nightcafe.studio" },
+            { name: "SeaArt", category: "Image Generation", description: "Advanced AI painting and image generation platform with community tools.", url: "https://seaart.ai" },
+            { name: "Lexica", category: "Image Generation", description: "A vast search engine and prompt generator for Stable Diffusion AI art.", url: "https://lexica.art" },
+            { name: "Playground AI", category: "Image Generation", description: "A free-to-use online AI image creator designed for simple prompting.", url: "https://playground.com" },
+            { name: "Tensor.art", category: "Image Generation", description: "Free online image generator utilizing thousands of custom community models.", url: "https://tensor.art" },
+            { name: "Fooocus", category: "Image Generation", description: "Open-source, simplified AI image generator focused on prompt accuracy.", url: "https://github.com/lllyasviel/Fooocus" },
+            { name: "Krea", category: "Image Generation", description: "Real-time AI generation and high-quality upscaling tool for creatives.", url: "https://krea.ai" },
+            { name: "Recraft", category: "Image Generation", description: "Infinite canvas AI tool specifically designed for vector art and icons.", url: "https://recraft.ai" },
+            { name: "Civitai", category: "Image Generation", description: "The premier hub for discovering and downloading AI image generation models.", url: "https://civitai.com" },
+
+            // Video Creation
+            { name: "Runway", category: "Video Creation", description: "Pioneering generative AI video platform for creating cinematic footage.", url: "https://runwayml.com" },
+            { name: "Sora", category: "Video Creation", description: "OpenAI's revolutionary, highly realistic text-to-video generator.", url: "https://sora.com" },
+            { name: "Veo", category: "Video Creation", description: "Google's high-fidelity cinematic video model with realistic motion.", url: "https://deepmind.google/technologies/veo/" },
+            { name: "Luma Dream Machine", category: "Video Creation", description: "Fast, high-quality video generation model built from text and images.", url: "https://lumalabs.ai/dream-machine" },
+            { name: "Pika", category: "Video Creation", description: "Idea-to-video platform equipped with 3D animation capabilities.", url: "https://pika.art" },
+            { name: "Synthesia", category: "Video Creation", description: "Enterprise platform for generating professional training videos with AI avatars.", url: "https://synthesia.io" },
+            { name: "HeyGen", category: "Video Creation", description: "Create studio-quality videos utilizing photorealistic AI avatars and voices.", url: "https://heygen.com" },
+            { name: "Kling AI", category: "Video Creation", description: "Advanced text-to-video model featuring realistic physics and motion.", url: "https://klingai.com" },
+            { name: "Haiper", category: "Video Creation", description: "A creative AI platform designed for generating dynamic video clips.", url: "https://haiper.ai" },
+            { name: "Kimi", category: "Video Creation", description: "Long-context AI capable of deep multimodal video understanding.", url: "https://moonshot.cn" },
+            { name: "Invideo AI", category: "Video Creation", description: "Instantly turn text prompts into ready-to-publish videos with voiceovers.", url: "https://invideo.io" },
+            { name: "Pictory", category: "Video Creation", description: "Automatically extract and create short branded videos from long-form content.", url: "https://pictory.ai" },
+            { name: "Kaiber", category: "Video Creation", description: "An AI creative lab tailored for generating music videos and animations.", url: "https://kaiber.ai" },
+            { name: "Deforum", category: "Video Creation", description: "An open-source animation tool designed for Stable Diffusion models.", url: "https://deforum.github.io" },
+            { name: "Fliki", category: "Video Creation", description: "Turn text into engaging videos with hyper-realistic AI voices.", url: "https://fliki.ai" },
+            { name: "Veed.io", category: "Video Creation", description: "A comprehensive online video editor with integrated AI tools.", url: "https://veed.io" },
+            { name: "Opus Clip", category: "Video Creation", description: "AI video clipping tool that turns long videos into viral social media shorts.", url: "https://opus.pro" },
+            { name: "Munch", category: "Video Creation", description: "An AI platform dedicated to repurposing long-form videos intelligently.", url: "https://getmunch.com" },
+            { name: "Lumen5", category: "Video Creation", description: "An AI-powered video creator optimized for content marketing teams.", url: "https://lumen5.com" },
+            { name: "D-ID", category: "Video Creation", description: "Generate dynamic video content using AI-driven face animation.", url: "https://d-id.com" },
+
+            // Developer Tools
+            { name: "GitHub Copilot", category: "Developer Tools", description: "The industry-leading AI pair programmer integrated into code editors.", url: "https://github.com/features/copilot" },
+            { name: "Cursor", category: "Developer Tools", description: "An AI-native code editor that deeply understands your entire codebase.", url: "https://cursor.com" },
+            { name: "Tabnine", category: "Developer Tools", description: "A privacy-focused enterprise AI coding assistant.", url: "https://tabnine.com" },
+            { name: "Replit", category: "Developer Tools", description: "Collaborative browser-based IDE featuring autonomous AI agent capabilities.", url: "https://replit.com" },
+            { name: "Devin", category: "Developer Tools", description: "Cognition's groundbreaking autonomous AI software engineer.", url: "https://cognition.ai" },
+            { name: "Claude Code", category: "Developer Tools", description: "An agentic, terminal-based coding assistant powered by Anthropic.", url: "https://anthropic.com/claude" },
+            { name: "Bolt.new", category: "Developer Tools", description: "A prompt-to-app platform for building and deploying full-stack web apps.", url: "https://bolt.new" },
+            { name: "Windsurf", category: "Developer Tools", description: "An AI-powered IDE by Codeium focused on maintaining flow state programming.", url: "https://codeium.com/windsurf" },
+            { name: "v0", category: "Developer Tools", description: "Vercel's generative UI system that creates React components from text.", url: "https://v0.dev" },
+            { name: "Lovable", category: "Developer Tools", description: "AI tool designed to generate production-ready code directly from UI prompts.", url: "https://lovable.dev" },
+            { name: "Sweep", category: "Developer Tools", description: "An AI junior developer that handles bug fixes and features in GitHub repositories.", url: "https://sweep.dev" },
+            { name: "Codeium", category: "Developer Tools", description: "A highly popular, free, and ultra-fast AI code completion tool.", url: "https://codeium.com" },
+            { name: "Supermaven", category: "Developer Tools", description: "An AI copilot boasting an extremely large context window for complex projects.", url: "https://supermaven.com" },
+            { name: "Sourcegraph Cody", category: "Developer Tools", description: "An AI coding assistant that is aware of your entire enterprise codebase.", url: "https://sourcegraph.com/cody" },
+            { name: "Mutable AI", category: "Developer Tools", description: "A platform designed for AI-accelerated software development and refactoring.", url: "https://mutable.ai" },
+            { name: "Blackbox", category: "Developer Tools", description: "An AI coding assistant and intelligent code search engine.", url: "https://blackbox.ai" },
+            { name: "Code Llama", category: "Developer Tools", description: "Meta's powerful open-source large language model specialized for coding.", url: "https://ai.meta.com/blog/code-llama-large-language-model-coding/" },
+            { name: "Hugging Face AutoTrain", category: "Developer Tools", description: "A no-code tool designed to easily train state-of-the-art machine learning models.", url: "https://huggingface.co/autotrain" },
+            { name: "Roboflow", category: "Developer Tools", description: "Comprehensive developer tools for building and deploying computer vision models.", url: "https://roboflow.com" },
+            { name: "Supabase", category: "Developer Tools", description: "An open-source Firebase alternative featuring powerful AI integrations.", url: "https://supabase.com" },
+
+            // Marketing & Writing
+            { name: "Jasper", category: "Marketing & Writing", description: "An enterprise AI marketing copilot designed for brand-consistent content.", url: "https://jasper.ai" },
+            { name: "Copy.ai", category: "Marketing & Writing", description: "A GTM platform for automating marketing copy and accelerating sales outreach.", url: "https://copy.ai" },
+            { name: "GrammarlyGO", category: "Marketing & Writing", description: "Real-time writing feedback coupled with AI text generation capabilities.", url: "https://grammarly.com" },
+            { name: "Rytr", category: "Marketing & Writing", description: "An affordable, fast, and easy-to-use AI writing assistant.", url: "https://rytr.me" },
+            { name: "Writesonic", category: "Marketing & Writing", description: "An AI writer optimized for producing SEO-friendly articles and blogs.", url: "https://writesonic.com" },
+            { name: "Anyword", category: "Marketing & Writing", description: "A performance-driven AI copywriting tool that predicts content engagement.", url: "https://anyword.com" },
+            { name: "Frase", category: "Marketing & Writing", description: "AI software for researching, writing, and heavily optimizing SEO content.", url: "https://frase.io" },
+            { name: "Quillbot", category: "Marketing & Writing", description: "A widely used AI paraphrasing and summarizing tool for students and writers.", url: "https://quillbot.com" },
+            { name: "Wordtune", category: "Marketing & Writing", description: "An AI reading and writing companion that helps rewrite sentences clearly.", url: "https://wordtune.com" },
+            { name: "Sudowrite", category: "Marketing & Writing", description: "An AI writing tool designed specifically to assist fiction authors.", url: "https://sudowrite.com" },
+            { name: "Surfer SEO", category: "Marketing & Writing", description: "AI-powered content optimization to ensure high search engine rankings.", url: "https://surferseo.com" },
+            { name: "MarketMuse", category: "Marketing & Writing", description: "Enterprise AI content planning and optimization software.", url: "https://marketmuse.com" },
+            { name: "Koala Writer", category: "Marketing & Writing", description: "A high-quality SEO article generator that utilizes the latest AI models.", url: "https://koala.sh" },
+            { name: "Byword", category: "Marketing & Writing", description: "Scale your SEO efforts rapidly with programmatic AI content generation.", url: "https://byword.ai" },
+            { name: "StealthWriter", category: "Marketing & Writing", description: "A specialized tool to rewrite AI-generated content into human-like text.", url: "https://stealthwriter.ai" },
+            { name: "Undetectable.ai", category: "Marketing & Writing", description: "A dual-purpose AI content detector and text humanizer.", url: "https://undetectable.ai" },
+            { name: "Originality.ai", category: "Marketing & Writing", description: "The most accurate AI content and plagiarism checker for web publishers.", url: "https://originality.ai" },
+            { name: "OwlyWriter", category: "Marketing & Writing", description: "Hootsuite's integrated AI tool for rapid social media caption creation.", url: "https://hootsuite.com" },
+            { name: "Simplified", category: "Marketing & Writing", description: "An all-in-one AI app handling marketing, copy, and graphic design.", url: "https://simplified.com" },
+            { name: "GrowthBar", category: "Marketing & Writing", description: "An AI writing tool specifically built to draft SEO blogs and web pages.", url: "https://growthbarseo.com" },
+
+            // Audio & Voice
+            { name: "ElevenLabs", category: "Audio & Voice", description: "The industry leader for hyper-realistic AI voice cloning and text-to-speech.", url: "https://elevenlabs.io" },
+            { name: "Suno", category: "Audio & Voice", description: "Generate complete, radio-quality songs with vocals directly from text.", url: "https://suno.com" },
+            { name: "Udio", category: "Audio & Voice", description: "A high-fidelity AI music generation platform known for complex compositions.", url: "https://udio.com" },
+            { name: "Descript", category: "Audio & Voice", description: "Edit audio and video seamlessly by editing text transcriptions.", url: "https://descript.com" },
+            { name: "Murf AI", category: "Audio & Voice", description: "Provide studio-quality AI voiceovers for videos, courses, and presentations.", url: "https://murf.ai" },
+            { name: "PlayHT", category: "Audio & Voice", description: "An AI voice generator offering extremely realistic text-to-speech options.", url: "https://play.ht" },
+            { name: "WellSaid Labs", category: "Audio & Voice", description: "An enterprise-grade AI voiceover platform for corporate training and ads.", url: "https://wellsaidlabs.com" },
+            { name: "Resemble AI", category: "Audio & Voice", description: "Secure, custom AI voice cloning and generation for enterprise use.", url: "https://resemble.ai" },
+            { name: "Lovo", category: "Audio & Voice", description: "A comprehensive AI voice generator and text-to-speech software suite.", url: "https://lovo.ai" },
+            { name: "Voicebox", category: "Audio & Voice", description: "Meta's highly advanced generative AI model designed for speech tasks.", url: "https://voicebox.metademolab.com/" },
+            { name: "Bark", category: "Audio & Voice", description: "An open-source, text-prompted generative audio model by Suno AI.", url: "https://github.com/suno-ai/bark" },
+            { name: "AssemblyAI", category: "Audio & Voice", description: "State-of-the-art speech AI models for transcription and audio understanding.", url: "https://assemblyai.com" },
+            { name: "Otter.ai", category: "Audio & Voice", description: "An AI meeting assistant providing live transcription and searchable notes.", url: "https://otter.ai" },
+            { name: "Fireflies.ai", category: "Audio & Voice", description: "Automatically transcribe meeting notes and search across voice conversations.", url: "https://fireflies.ai" },
+            { name: "Fathom", category: "Audio & Voice", description: "A free, popular AI meeting recorder and detailed summarizer.", url: "https://fathom.video" },
+            { name: "Cleanvoice", category: "Audio & Voice", description: "An AI tool that automatically removes filler words and mouth sounds from audio.", url: "https://cleanvoice.ai" },
+            { name: "Krisp", category: "Audio & Voice", description: "An AI noise cancellation app that mutes background noise during online meetings.", url: "https://krisp.ai" },
+            { name: "Altered", category: "Audio & Voice", description: "A next-generation audio editor featuring professional voice morphing capabilities.", url: "https://altered.ai" },
+            { name: "Podcastle", category: "Audio & Voice", description: "An AI-powered platform for studio-quality podcast recording and editing.", url: "https://podcastle.ai" },
+            { name: "AudioPen", category: "Audio & Voice", description: "A web app that converts messy voice notes into clean, structured text.", url: "https://audiopen.ai" },
+
+            // Productivity
+            { name: "Notion AI", category: "Productivity", description: "A connected AI assistant deeply integrated inside your workspace and notes.", url: "https://notion.so" },
+            { name: "Mem", category: "Productivity", description: "An AI-powered, self-organizing workspace that categorizes notes automatically.", url: "https://mem.ai" },
+            { name: "Taskade", category: "Productivity", description: "Deploy AI agents for collaborative task management and mind mapping.", url: "https://taskade.com" },
+            { name: "Shortwave", category: "Productivity", description: "An AI-powered email client designed to help you reach inbox zero effortlessly.", url: "https://shortwave.com" },
+            { name: "Superhuman", category: "Productivity", description: "The fastest email experience in the world, enhanced by powerful AI drafting.", url: "https://superhuman.com" },
+            { name: "Granola", category: "Productivity", description: "An AI notepad that transforms rough meeting bullet points into structured summaries.", url: "https://granola.so" },
+            { name: "Lindy", category: "Productivity", description: "Build custom, autonomous AI employees to handle and automate daily tasks.", url: "https://lindy.ai" },
+            { name: "Zapier", category: "Productivity", description: "Automate complex, multi-step workflows across thousands of apps using AI.", url: "https://zapier.com" },
+            { name: "Make", category: "Productivity", description: "A visual platform allowing you to design and build AI-driven workflow automations.", url: "https://make.com" },
+            { name: "Slack AI", category: "Productivity", description: "Native AI search, thread summarization, and channel catch-ups inside Slack.", url: "https://slack.com" },
+            { name: "Microsoft 365 Copilot", category: "Productivity", description: "Powerful AI seamlessly integrated into Word, Excel, Teams, and PowerPoint.", url: "https://microsoft.com/copilot" },
+            { name: "Google Workspace Gemini", category: "Productivity", description: "Google's AI assistant built directly into Docs, Sheets, and Gmail.", url: "https://workspace.google.com" },
+            { name: "Clockwise", category: "Productivity", description: "An AI scheduling assistant that automatically optimizes your team's calendars.", url: "https://getclockwise.com" },
+            { name: "Motion", category: "Productivity", description: "An intelligent algorithm that dynamically rebuilds your daily schedule.", url: "https://usemotion.com" },
+            { name: "Reclaim.ai", category: "Productivity", description: "A smart calendar app that automatically blocks out time for habits and tasks.", url: "https://reclaim.ai" },
+            { name: "Beautiful.ai", category: "Productivity", description: "A presentation maker utilizing AI to design beautiful slides automatically.", url: "https://beautiful.ai" },
+            { name: "Gamma", category: "Productivity", description: "An AI-powered platform for rapidly generating presentations, docs, and webpages.", url: "https://gamma.app" },
+            { name: "Tome", category: "Productivity", description: "A generative storytelling and presentation format utilizing AI.", url: "https://tome.app" },
+            { name: "Slidesgo", category: "Productivity", description: "Access free presentation templates enhanced with an integrated AI slide creator.", url: "https://slidesgo.com" },
+            { name: "Coda AI", category: "Productivity", description: "A collaborative workspace integrating AI directly into documents and data tables.", url: "https://coda.io" },
+
+            // Data Science & Analytics
+            { name: "Perplexity", category: "Data Science & Analytics", description: "An AI search engine delivering real-time, accurately cited research answers.", url: "https://perplexity.ai" },
+            { name: "NotebookLM", category: "Data Science & Analytics", description: "Google's AI notebook that grounds itself entirely in your uploaded documents.", url: "https://notebooklm.google.com" },
+            { name: "Elicit", category: "Data Science & Analytics", description: "An AI research assistant specifically designed to analyze academic papers.", url: "https://elicit.com" },
+            { name: "Consensus", category: "Data Science & Analytics", description: "An AI search engine focused purely on extracting answers from scientific research.", url: "https://consensus.app" },
+            { name: "Julius AI", category: "Data Science & Analytics", description: "Your personal AI data analyst for chatting with Excel and CSV files.", url: "https://julius.ai" },
+            { name: "Rose", category: "Data Science & Analytics", description: "A cloud data platform powered by AI for high-level finance and research.", url: "https://rose.ai" },
+            { name: "ChatPDF", category: "Data Science & Analytics", description: "Chat directly with any PDF document to extract information and summaries quickly.", url: "https://chatpdf.com" },
+            { name: "ChatCSV", category: "Data Science & Analytics", description: "An AI tool that allows you to ask questions directly to your CSV spreadsheets.", url: "https://chatcsv.co" },
+            { name: "MonkeyLearn", category: "Data Science & Analytics", description: "A no-code text analytics platform for automatically classifying customer feedback.", url: "https://monkeylearn.com" },
+            { name: "Akkio", category: "Data Science & Analytics", description: "A generative AI platform tailored for analytics and predictive modeling.", url: "https://akkio.com" },
+            { name: "Obviously AI", category: "Data Science & Analytics", description: "Run complex, no-code machine learning predictions on everyday business data.", url: "https://obviously.ai" },
+            { name: "Hex", category: "Data Science & Analytics", description: "A collaborative data workspace featuring robust, built-in AI tools.", url: "https://hex.tech" },
+            { name: "Deepnote", category: "Data Science & Analytics", description: "A cloud-based Jupyter notebook environment equipped with AI code generation.", url: "https://deepnote.com" },
+            { name: "DataRobot", category: "Data Science & Analytics", description: "An enterprise AI platform for building, deploying, and managing machine learning models.", url: "https://datarobot.com" },
+            { name: "H2O.ai", category: "Data Science & Analytics", description: "A leading open-source AI and machine learning platform for data scientists.", url: "https://h2o.ai" },
+            { name: "Dataiku", category: "Data Science & Analytics", description: "A central platform for everyday AI and streamlining data science workflows.", url: "https://dataiku.com" },
+            { name: "PandasAI", category: "Data Science & Analytics", description: "Generative AI capability integrated directly into Python's Pandas library.", url: "https://pandas-ai.com" },
+            { name: "Polymer", category: "Data Science & Analytics", description: "Instantly turn raw spreadsheets into interactive, AI-driven dashboards.", url: "https://polymersearch.com" },
+            { name: "Browse AI", category: "Data Science & Analytics", description: "Extract and monitor data from any website effortlessly without writing code.", url: "https://browse.ai" },
+            { name: "ScraperAPI", category: "Data Science & Analytics", description: "An API designed to extract HTML from web pages, enhanced with AI parsing.", url: "https://scraperapi.com" },
+            { name: "Phantombuster", category: "Data Science & Analytics", description: "Automate lead generation and complex data extraction processes with AI.", url: "https://phantombuster.com" }
+        ];
+
+        // Process array to dynamically assign IDs and distinct colors
+        const getDynamicColor = () => {
+            const hue = Math.floor(Math.random() * 360);
+            return `hsl(${hue}, 65%, 55%)`;
+        };
+
+        const aiToolsData = rawAiToolsData.map((tool, index) => ({
+            id: index + 1,
+            name: tool.name,
+            category: tool.category,
+            description: tool.description,
+            url: tool.url,
+            color: getDynamicColor()
+        }));
+
+        // --- Core Functions ---
+        const getCategoryKey = (englishCategory) => {
+            const map = {
+                "Image Generation": "catImage", "LLM / Chatbot": "catLLM", "Video Creation": "catVideo",
+                "Developer Tools": "catDev", "Marketing & Writing": "catMarketing", "Audio & Voice": "catAudio",
+                "Productivity": "catProductivity", "Data Science & Analytics": "catData"
+            };
+            return map[englishCategory];
+        };
+
+        const renderGrid = (data) => {
+            const grid = document.getElementById('grid');
+            const countDisplay = document.getElementById('count-number');
+            grid.innerHTML = ''; 
+            
+            countDisplay.textContent = data.length;
+
+            if (data.length === 0) {
+                grid.innerHTML = `<p style="font-size: 1.1rem; color: #64748b; padding: 20px; grid-column: 1 / -1; text-align: center;">${translations[currentLang].noResults}</p>`;
+                return;
+            }
+
+            data.forEach(tool => {
+                const card = document.createElement('a');
+                card.className = 'card';
+                card.href = tool.url;
+                card.target = "_blank"; 
+
+                const translatedCategory = translations[currentLang][getCategoryKey(tool.category)];
+
+                card.innerHTML = `
+                    <div class="card-image-placeholder" style="background-color: ${tool.color};">
+                        ${tool.name.charAt(0)}
+                    </div>
+                    <div class="card-details">
+                        <p class="card-title">${tool.name}</p>
+                        <span class="card-category">${translatedCategory}</span>
+                        <p class="card-description">${tool.description}</p>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        };
+
+        const filterData = () => {
+            const searchTerm = document.getElementById('search-bar').value.toLowerCase();
+            const activeCategory = document.querySelector('#sidebar li.active').dataset.category;
+
+            const filtered = aiToolsData.filter(tool => {
+                const matchesSearch = tool.name.toLowerCase().includes(searchTerm) || 
+                                      tool.description.toLowerCase().includes(searchTerm);
+                const matchesCategory = activeCategory === 'all' || tool.category === activeCategory;
+                return matchesSearch && matchesCategory;
+            });
+
+            renderGrid(filtered);
+        };
+
+        const updateLanguage = (lang) => {
+            currentLang = lang;
+            
+            // Handle RTL for Urdu
+            if (lang === 'ur') {
+                document.documentElement.setAttribute('dir', 'rtl');
+            } else {
+                document.documentElement.setAttribute('dir', 'ltr');
+            }
+
+            document.documentElement.lang = lang;
+            
+            // Update Text Elements
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang][key]) {
+                    el.textContent = translations[lang][key];
+                }
+            });
+
+            // Update Placeholders
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const key = el.getAttribute('data-i18n-placeholder');
+                if (translations[lang][key]) {
+                    el.setAttribute('placeholder', translations[lang][key]);
+                }
+            });
+
+            // Re-render grid to update category text inside cards
+            filterData();
+        };
+
+        // --- Event Listeners ---
+        document.getElementById('search-bar').addEventListener('input', filterData);
+
+        document.getElementById('category-list').addEventListener('click', (e) => {
+            if (e.target.tagName === 'LI') {
+                document.querySelectorAll('#sidebar li').forEach(li => li.classList.remove('active'));
+                e.target.classList.add('active');
+                filterData();
+            }
+        });
+
+        document.getElementById('language-selector').addEventListener('change', (e) => {
+            updateLanguage(e.target.value);
+        });
+
+        // Initialize App
+        updateLanguage(currentLang);
+
+    </script>
+</body>
+</html>
